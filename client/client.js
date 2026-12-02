@@ -729,7 +729,6 @@ window.__ModuleLoader__.load({
               scale ? h(KV, { label: '规模' }, scale) : null,
               data.disk?.total_gb ? h(KV, { label: '磁盘' }, `已用 ${data.disk.used_gb} / ${data.disk.total_gb} GB`) : null,
               data.time_zone ? h(KV, { label: '时区' }, data.time_zone) : null,
-              data.workspace ? h(KV, { label: '注入工作区' }, data.workspace) : null,
               (data.stats || []).length
                 ? h(
                     'div',
@@ -740,6 +739,19 @@ window.__ModuleLoader__.load({
                     ),
                   )
                 : null,
+            )
+          : null,
+
+        data && Array.isArray(data.inject_workspaces)
+          ? h(
+              'div',
+              { style: S.grid },
+              h(
+                KV,
+                { label: '注入工作区' },
+                data.inject_workspaces.length ? data.inject_workspaces.join('、') : '所有工作区',
+              ),
+              h('div', { style: S.caption }, '状态卡显示全局白名单；当前会话是否注入取决于它所在的工作区。'),
             )
           : null,
 
