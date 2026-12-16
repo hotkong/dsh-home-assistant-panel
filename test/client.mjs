@@ -91,7 +91,7 @@ const value = {
   label: '客厅 HA',
   notes: '重启约 4.5–5 分钟',
   stats: [{ title: '亮灯数', entity: '', attribute: '', template: '{{ 1 }}', unit: '' }],
-  inject: { enabled: true, workspaces: ['/data/dsh/home/homeassistant'], refreshSec: 60, maxChars: 600 },
+  inject: { enabled: true, workspaces: ['/workspaces/homeassistant'], refreshSec: 60, maxChars: 600 },
   status: { refreshSec: 30, timeoutMs: 5000, showScale: true },
 }
 const form = {
@@ -224,7 +224,7 @@ if (!out.value.includes('http://homeassistant.local:8123') || !out.value.include
   console.error('FAIL: configuration inputs were not populated from the form snapshot:', out.value)
   process.exit(1)
 }
-if (!out.value.includes('/data/dsh/home/homeassistant')) {
+if (!out.value.includes('/workspaces/homeassistant')) {
   console.error('FAIL: workspace allowlist textarea was not populated:', out.value)
   process.exit(1)
 }

@@ -1,4 +1,4 @@
-# 上架清单（v0.1.0）
+# 上架清单（v0.2.0）
 
 > 依据 [awesome-dsh-plugin 收录要求](https://awesome-dsh-plugin.com)（调研记录见 HA 工作区 `docs/研究/dsh-ha插件/02-上架流程与门槛.md`）。
 > 当前状态：代码、`dsh.bundle.patch`、双语 README、图标、单元 harness 齐备；GitHub 远端已就绪，**缺 npm 发布**。
@@ -6,7 +6,7 @@
 ## 1. 推出仓库
 
 ```sh
-cd /data/dsh/home/dsh-home-assistant
+cd dsh-home-assistant-panel
 git remote add origin git@github.com:hotkong/dsh-home-assistant-panel.git   # 或 https
 git push -u origin main
 ```
@@ -49,7 +49,7 @@ icon: https://raw.githubusercontent.com/hotkong/dsh-home-assistant-panel/main/as
 
 - [x] `package.json` 有 `dsh.bundle.patch` + 根目录 `cordis.patch.yml`
 - [x] `exports["./client"]` 存在，`dsh.client.platform = "web"`
-- [x] `engines.dsh` 声明（`>=0.2.1-rc.1 <0.3.0-0`）
+- [x] `engines.dsh` 声明（`^0.3.0-rc.2`）
 - [x] 官方包走 `peerDependencies`，范围含预发布分支
 - [x] 仓库内有真实代码（`lib/` 6 个模块 + `client/` + `test/`）
 - [ ] 仓库满 1 天

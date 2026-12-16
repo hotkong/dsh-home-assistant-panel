@@ -6,6 +6,8 @@
 
 一个 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 插件：在 **设置 → Home Assistant** 里填好地址、令牌和 1–6 个「要看的值」，插件会把环境基线注入系统提示词，并提供一个只读的 `ha_status` 工具和一张实时状态卡。
 
+> **兼容性**：v0.2.0 起面向 DSH 0.3 系列，`engines.dsh` 为 `^0.3.0-rc.2`。插件同时适配了 0.3 的 Web 路由鉴权（状态与令牌接口都只允许 DSH 所有者访问）以及 Session 工作目录的读取方式。
+
 ```text
 <home_assistant label="客厅 HA" url="http://homeassistant.local:8123">
 Core 2026.10.4 ｜ Supervisor 2026.10.4 ｜ OS 18.3.1
@@ -28,7 +30,7 @@ dsh plugin --profile web add dsh-home-assistant-panel
 
 装完刷新页面（或重启 `dsh web`）。插件在市场里的名字是 `dsh-home-assistant-panel`。
 
-本地开发时可以把仓库 `link:` 进 profile 的 `dependencies`，并把包名加进 `dsh.profile.bundles`；插件自带的 `cordis.patch.yml` 会自动插入 `home-assistant` 行，profile 的 patch 只需覆盖 `config`。本机就是这么跑的（见 `openspec/changes/0001-dsh-ha-plugin/tasks.md` 的验证记录）。
+本地开发时可以把仓库 `link:` 进 profile 的 `dependencies`，并把包名加进 `dsh.profile.bundles`；插件自带的 `cordis.patch.yml` 会自动插入 `home-assistant` 行，profile 的 patch 只需覆盖 `config`。
 
 ## 怎么用
 
@@ -109,7 +111,7 @@ stats:
 
 - 控制设备 → 用 HA 原生界面，或接 HA 官方 MCP Server；
 - 改配置 / 重启 / 查日志 / 编辑自动化 / 备份 / 读 YAML → 用 HA 原生界面或 [ha-mcp](https://github.com/homeassistant-ai/ha-mcp)；
-- 多实例（v0.1 不支持，可用不同 profile）。
+- 多实例（当前不支持，可用不同 profile）。
 
 ## 安全
 
@@ -127,6 +129,18 @@ stats:
 | 点保存被拒绝 / 没反应 | 字段必须在 `volatile()` 之下；看浏览器网络里的 `settings/mutate` 错误信息 |
 | 重启后第一条提示词说「没有令牌」 | 凭据服务尚未就绪的启动竞态；插件对「无凭据」失败使用 5 秒短 TTL，稍等会自愈 |
 | 状态一直不可达 | `curl '<baseUrl>/api/' -H "Authorization: Bearer $HA_TOKEN"`；再试 `GET /dsh-home-assistant/status?refresh=1` |
+
+## 开发与测试
+
+```sh
+# 离线：注入开关 + 工作区白名单、客户端渲染、DSH 0.3 路由鉴权与 Session 兼容性
+npm test
+
+# 对真实 HA 实例：打印模型侧文本与注入块，并检查结果 ≤ 4 KB
+HA_TOKEN=... npm run test:live -- http://homeassistant.local:8123
+```
+
+`test/compat.mjs` 覆盖 DSH 0.3 的 Web 路由鉴权、所有者校验以及 `Session` / 工作目录读取形状；`test/client.mjs` 用最小的 React 替身挂载客户端半侧，并静态检查 `ctx.*` 是否都声明在 `inject` 中。
 
 ## License
 

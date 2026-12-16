@@ -6,6 +6,8 @@ English | [中文](./README.md)
 
 A [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) plugin: open **Settings → Home Assistant**, fill in the URL, token and 1–6 values you care about, and it injects a compact environment block into the system prompt, exposes a read-only `ha_status` tool, and renders a live status card.
 
+> **Compatibility**: v0.2.0 targets the DSH 0.3 line with `engines.dsh` set to `^0.3.0-rc.2`. It adopts the 0.3 Web route authentication (status and token endpoints are owner-only) and the current Session working-directory API.
+
 ```text
 <home_assistant label="Living room HA" url="http://homeassistant.local:8123">
 Core 2026.10.4 ｜ Supervisor 2026.10.4 ｜ OS 18.3.1
@@ -27,7 +29,7 @@ dsh plugin --profile web add dsh-home-assistant-panel
 
 Reload the page afterwards (or restart `dsh web`).
 
-For local development, `link:` the repository into the profile's `dependencies` and add its package name to `dsh.profile.bundles`; the bundle's own `cordis.patch.yml` inserts the `home-assistant` row, so the profile patch only needs to override `config`. That is how this checkout runs (see the verification log in `openspec/changes/0001-dsh-ha-plugin/tasks.md`).
+For local development, `link:` the repository into the profile's `dependencies` and add its package name to `dsh.profile.bundles`; the bundle's own `cordis.patch.yml` inserts the `home-assistant` row, so the profile patch only needs to override `config`.
 
 ## Using it
 
@@ -130,9 +132,12 @@ node test/prompt.mjs
 
 # Offline: mount the browser half, assert the settings.section registration renders
 node test/client.mjs
+
+# Offline: DSH 0.3 route auth, owner checks, and Session/workingDirectory shapes
+node test/compat.mjs
 ```
 
-`test/run.mjs` mounts the server half against a fake cordis context; `test/prompt.mjs` covers the injection switch and workspace allowlist; `test/client.mjs` mounts the client half against a fake `__ModuleLoader__` plus a minimal React stand-in, and statically checks that every `ctx.*` access is declared in `inject`; no browser required.
+`npm test` runs the three offline harnesses; `npm run test:live` mounts the server half against a fake cordis context and prints the model-facing text. `test/prompt.mjs` covers the injection switch and workspace allowlist; `test/client.mjs` mounts the client half against a fake `__ModuleLoader__` plus a minimal React stand-in and statically checks that every `ctx.*` access is declared in `inject`; `test/compat.mjs` checks the DSH 0.3 manifest, owner-only routes, and current Session context. No browser required.
 
 > **Local `link:` gotcha**: Node resolves a symlinked package to its real path before walking up for `node_modules`. A `link:`-ed plugin therefore needs its own view of `@deepseek-ai/schemastery` — either install it normally into the profile (so pnpm's store provides it) or add a `node_modules/@deepseek-ai/schemastery` link inside the plugin directory. Otherwise `Config` is `undefined`, the settings form disappears, and tools/injection keep working.
 

@@ -515,7 +515,7 @@ window.__ModuleLoader__.load({
               },
               value: draft.workspaces,
               onChange: (e) => patch('workspaces', e.target.value),
-              placeholder: '/data/dsh/home/homeassistant',
+              placeholder: '/workspaces/homeassistant',
               spellCheck: false,
             }),
           ),

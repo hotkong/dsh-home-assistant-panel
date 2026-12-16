@@ -6,7 +6,7 @@
  *   node test/prompt.mjs
  */
 
-import { renderBlock } from '../lib/prompt.js'
+import { renderBlock, sessionWorkspace } from '../lib/prompt.js'
 
 const snapshot = {
   ok: true,
@@ -26,12 +26,13 @@ const snapshot = {
 }
 
 const context = (cwd) => ({ agent: cwd === undefined ? undefined : { session: { header: { cwd } } } })
+const sessionContext = (cwd) => ({ session: cwd === undefined ? undefined : { header: { cwd } } })
 
 const cases = [
   {
     name: 'global switch off → empty even with no allowlist',
     config: { inject: { enabled: false, workspaces: [] } },
-    ctx: context('/data/dsh/home/homeassistant'),
+    ctx: context('/workspaces/homeassistant'),
     expect: '',
   },
   {
@@ -42,33 +43,46 @@ const cases = [
   },
   {
     name: 'allowlist match → block',
-    config: { inject: { enabled: true, workspaces: ['/data/dsh/home/homeassistant'] } },
-    ctx: context('/data/dsh/home/homeassistant'),
+    config: { inject: { enabled: true, workspaces: ['/workspaces/homeassistant'] } },
+    ctx: context('/workspaces/homeassistant'),
     expect: '<home_assistant',
   },
   {
     name: 'allowlist child path → block',
-    config: { inject: { enabled: true, workspaces: ['/data/dsh/home/homeassistant/'] } },
-    ctx: context('/data/dsh/home/homeassistant/docs'),
+    config: { inject: { enabled: true, workspaces: ['/workspaces/homeassistant/'] } },
+    ctx: context('/workspaces/homeassistant/docs'),
     expect: '<home_assistant',
   },
   {
     name: 'allowlist miss → empty',
-    config: { inject: { enabled: true, workspaces: ['/data/dsh/home/homeassistant'] } },
-    ctx: context('/data/dsh/home/dsh-home-assistant'),
+    config: { inject: { enabled: true, workspaces: ['/workspaces/homeassistant'] } },
+    ctx: context('/workspaces/other'),
     expect: '',
   },
   {
     name: 'allowlist + unknown cwd → empty (fail closed)',
-    config: { inject: { enabled: true, workspaces: ['/data/dsh/home/homeassistant'] } },
+    config: { inject: { enabled: true, workspaces: ['/workspaces/homeassistant'] } },
     ctx: context(undefined),
     expect: '',
+  },
+  {
+    name: 'DSH 0.3 session context → block',
+    config: { inject: { enabled: true, workspaces: ['/workspaces/homeassistant'] } },
+    ctx: sessionContext('/workspaces/homeassistant'),
+    expect: '<home_assistant',
+  },
+  {
+    name: 'live working directory wins over header cwd',
+    config: { inject: { enabled: true, workspaces: ['/srv/current'] } },
+    ctx: context('/srv/original'),
+    workspace: sessionWorkspace(context('/srv/original'), { get: () => '/srv/current' }),
+    expect: '<home_assistant',
   },
 ]
 
 let failed = 0
 for (const item of cases) {
-  const block = renderBlock(snapshot, item.config, item.ctx)
+  const block = renderBlock(snapshot, item.config, item.ctx, item.workspace)
   const pass = item.expect === '' ? block === '' : block.startsWith(item.expect)
   console.log(`${pass ? 'PASS' : 'FAIL'}  ${item.name}`)
   if (!pass) {
