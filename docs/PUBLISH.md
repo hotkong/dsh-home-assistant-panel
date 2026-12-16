@@ -52,6 +52,6 @@ icon: https://raw.githubusercontent.com/hotkong/dsh-home-assistant-panel/main/as
 - [x] `engines.dsh` 声明（`^0.3.0-rc.2`）
 - [x] 官方包走 `peerDependencies`，范围含预发布分支
 - [x] 仓库内有真实代码（`lib/` 6 个模块 + `client/` + `test/`）
-- [ ] 仓库满 1 天
-- [ ] `dsh-plugin` topic
+- [x] 仓库满 1 天
+- [x] `dsh-plugin` topic
 - [ ] npm 已发布
