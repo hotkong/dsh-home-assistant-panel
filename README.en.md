@@ -23,6 +23,8 @@ The block rides along on **every request** (~150–300 tokens), so the first que
 
 ## Install
 
+This is currently a GitHub source release and **is not published to npm yet**. Until an npm release exists, add the local repository directory from the DSH Plugins page. Once it is on npm:
+
 ```sh
 dsh plugin --profile web add dsh-home-assistant-panel
 ```
