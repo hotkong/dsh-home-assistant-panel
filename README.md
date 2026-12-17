@@ -24,7 +24,13 @@ Core 2026.10.4 ｜ Supervisor 2026.10.4 ｜ OS 18.3.1
 
 ## 安装
 
-当前是 GitHub 源码版本，**尚未发布到 npm**。npm 发布前，可在 DSH 的插件页通过「添加插件」选择本地仓库目录；npm 发布后可用：
+当前是 GitHub 源码版本，**尚未发布到 npm**。现在可直接从 GitHub 安装（也是插件市场条目使用的安装方式）：
+
+```sh
+dsh plugin --profile web add github:hotkong/dsh-home-assistant-panel
+```
+
+npm 发布后可用：
 
 ```sh
 dsh plugin --profile web add dsh-home-assistant-panel
