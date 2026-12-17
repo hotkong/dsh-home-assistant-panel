@@ -23,16 +23,16 @@ The block rides along on **every request** (~150–300 tokens), so the first que
 
 ## Install
 
-This is currently a GitHub source release and **is not published to npm yet**. Install it directly from GitHub (the plugin marketplace entry uses the same source):
-
-```sh
-dsh plugin --profile web add github:hotkong/dsh-home-assistant-panel
-```
-
-Once it is on npm:
+Published on npm:
 
 ```sh
 dsh plugin --profile web add dsh-home-assistant-panel
+```
+
+You can also install directly from GitHub (the source currently used by the plugin marketplace entry):
+
+```sh
+dsh plugin --profile web add github:hotkong/dsh-home-assistant-panel
 ```
 
 Reload the page afterwards (or restart `dsh web`).

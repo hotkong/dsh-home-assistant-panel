@@ -1,7 +1,7 @@
-# 上架清单（v0.2.0）
+# 上架清单（v0.2.1）
 
 > 依据 [awesome-dsh-plugin 收录要求](https://awesome-dsh-plugin.com)（调研记录见 HA 工作区 `docs/研究/dsh-ha插件/02-上架流程与门槛.md`）。
-> 当前状态：插件市场已于 **2026-11-05** 收录（`awesome-dsh-plugin`，条目 `hotkong/dsh-home-assistant-panel`，GitHub 源安装）；**缺 npm 发布**。
+> 当前状态：插件市场已于 **2026-11-05** 收录（`awesome-dsh-plugin`，条目 `hotkong/dsh-home-assistant-panel`）；**npm 已发布**。
 
 ## 1. 推出仓库
 
@@ -20,6 +20,8 @@ git push -u origin main
 npm login
 npm publish --access public
 ```
+
+包名为 `dsh-home-assistant-panel`，当前已发布；`repository` 指回本仓库。
 
 `repository` 已指向 `git+https://github.com/hotkong/dsh-home-assistant-panel.git`，与收录仓库一致。
 
@@ -56,4 +58,4 @@ icon: https://raw.githubusercontent.com/hotkong/dsh-home-assistant-panel/main/as
 - [x] 仓库内有真实代码（`lib/` 6 个模块 + `client/` + `test/`）
 - [x] 仓库满 1 天
 - [x] `dsh-plugin` topic
-- [ ] npm 已发布
+- [x] npm 已发布
