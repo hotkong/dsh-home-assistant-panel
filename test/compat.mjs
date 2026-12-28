@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * DSH 0.3 compatibility checks that do not need a browser:
- *  - the manifest declares the running release line;
+ *  - the manifest covers the DSH release lines the plugin supports;
  *  - both same-origin routes are authenticated and owner-only;
  *  - prompt injection understands the current Session/workingDirectory shape.
  *
@@ -16,12 +16,12 @@ import { renderBlock, sessionWorkspace } from '../lib/prompt.js'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const pkg = JSON.parse(readFileSync(join(here, '..', 'package.json'), 'utf8'))
-if (pkg.engines?.dsh !== '^0.3.0-rc.2') {
-  console.error('FAIL: engines.dsh must declare the DSH 0.3 release line, got', pkg.engines?.dsh)
+if (pkg.engines?.dsh !== '>=0.3.0-rc.2 <0.5.0-0') {
+  console.error('FAIL: engines.dsh must cover the DSH 0.3 and 0.4 release lines, got', pkg.engines?.dsh)
   process.exit(1)
 }
-if (pkg.peerDependencies?.['@deepseek-ai/cordis'] !== '~4.2.0' || pkg.peerDependencies?.['@deepseek-ai/schemastery'] !== '~3.20.0') {
-  console.error('FAIL: peer dependency ranges do not match the DSH 0.3 runtime')
+if (pkg.peerDependencies?.['@deepseek-ai/cordis'] !== '~4.3.0' || pkg.peerDependencies?.['@deepseek-ai/schemastery'] !== '~3.21.0') {
+  console.error('FAIL: peer dependency ranges do not match the DSH 0.4 runtime')
   process.exit(1)
 }
 

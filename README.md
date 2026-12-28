@@ -6,7 +6,7 @@
 
 一个 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 插件：在 **设置 → Home Assistant** 里填好地址、令牌和 1–6 个「要看的值」，插件会把环境基线注入系统提示词，并提供一个只读的 `ha_status` 工具和一张实时状态卡。
 
-> **兼容性**：v0.2.0 起面向 DSH 0.3 系列，`engines.dsh` 为 `^0.3.0-rc.2`。插件同时适配了 0.3 的 Web 路由鉴权（状态与令牌接口都只允许 DSH 所有者访问）以及 Session 工作目录的读取方式。
+> **兼容性**：`engines.dsh` 为 `>=0.3.0-rc.2 <0.5.0-0`，覆盖 DSH 0.3 与 0.4 系列（含 0.4.0-rc.1）。插件适配了 0.3 起的 Web 路由鉴权（状态与令牌接口都只允许 DSH 所有者访问）以及 Session 工作目录的读取方式。
 
 ```text
 <home_assistant label="客厅 HA" url="http://homeassistant.local:8123">

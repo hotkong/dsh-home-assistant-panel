@@ -6,7 +6,7 @@ English | [中文](./README.md)
 
 A [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) plugin: open **Settings → Home Assistant**, fill in the URL, token and 1–6 values you care about, and it injects a compact environment block into the system prompt, exposes a read-only `ha_status` tool, and renders a live status card.
 
-> **Compatibility**: v0.2.0 targets the DSH 0.3 line with `engines.dsh` set to `^0.3.0-rc.2`. It adopts the 0.3 Web route authentication (status and token endpoints are owner-only) and the current Session working-directory API.
+> **Compatibility**: `engines.dsh` is `>=0.3.0-rc.2 <0.5.0-0`, covering the DSH 0.3 and 0.4 lines (including 0.4.0-rc.1). The plugin adopts the 0.3 Web route authentication (status and token endpoints are owner-only) and the current Session working-directory API.
 
 ```text
 <home_assistant label="Living room HA" url="http://homeassistant.local:8123">
